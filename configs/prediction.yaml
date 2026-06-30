@@ -1,0 +1,40 @@
+# GAN-based TOM Prediction Training Configuration
+
+# Paths
+base_dir: "./data"
+output_dir: "./outputs/prediction"
+train_data_path: "./data/train"
+val_data_path: "./data/val"
+
+# Hardware
+gpu: "1"
+
+# Training
+epochs: 200
+batch_size: 3
+lr_g: 0.0001     # Generator learning rate
+lr_d: 0.0005     # Discriminator learning rate
+patch_size: 80
+samples_per_vol: 10
+
+# Loss weights
+adv_weight: 0.01
+perceptual_weight: 0.0001
+
+# Visualization
+test_id: ""      # Patient ID for visualization testing
+val_interval: 1
+
+# Model (AttentionUNet)
+in_channels: 2
+out_channels: 3
+channels: [128, 256, 512, 1024]
+strides: [2, 2, 2, 2]
+
+# Inference
+inference:
+  checkpoint: ""
+  data_root: ""
+  mask_root: ""
+  output_dir: "./outputs/prediction/results"
+  overlap: 20
